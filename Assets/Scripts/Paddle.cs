@@ -6,16 +6,19 @@ public class Paddle : MonoBehaviour
 {
     public float Speed = 2.0f;
     public float MaxMovement = 2.0f;
-    
-    // Start is called before the first frame update
+
+    private MainManager mainManager;
+
     void Start()
     {
-        
+        mainManager = FindObjectOfType<MainManager>();
     }
 
-    // Update is called once per frame
     void Update()
     {
+        if (mainManager == null || !mainManager.IsGameActive)
+            return;
+
         float input = Input.GetAxis("Horizontal");
 
         Vector3 pos = transform.position;
